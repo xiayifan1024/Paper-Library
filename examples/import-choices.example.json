@@ -1,0 +1,14 @@
+{
+  "collections": [
+    {"key": "11", "folder": "11_示例主题"}
+  ],
+  "papers": [
+    {
+      "source": "资料/2025/example.pdf",
+      "collection": "11",
+      "title": "Example Paper",
+      "tags": ["示例主题"],
+      "evidence": "合成示例：PDF 首页题名、摘要主题和用户确认的分类。"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+[
+  {
+    "paper_id": "p_000000000000",
+    "links": {
+      "paper": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/cdd63c6c813a6ec826051b6a49f11b5e-Abstract-Conference.html",
+      "project": "https://github.com/johnson111788/SpatialReasoner"
+    },
+    "evidence": "NeurIPS 2025 论文集标题与 SpatialReasoner 一致，作者仓库 README 标注官方实现并列出同名论文和作者。"
+  }
+]

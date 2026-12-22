@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "paper-library-local"
+version = "0.2.0b1"
+description = "Local-first PDF catalog and offline reading desk"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = ["markdown-it-py>=3,<5"]
+
+[project.scripts]
+papers = "paper_library.cli:main"
+
+[tool.setuptools]
+packages = ["paper_library", "paper_library_data"]
+package-dir = {paper_library = "src/paper_library", paper_library_data = "."}
+
+[tool.setuptools.package-data]
+paper_library_data = ["library.schema.json", "templates/*"]

@@ -1,0 +1,14 @@
+[
+  {
+    "paper_id": "p_000000000000",
+    "expected_status": "unknown",
+    "status": "read",
+    "rule": "合成示例：用户明确指定这篇论文已读。"
+  },
+  {
+    "paper_id": "p_000000000001",
+    "expected_status": "unknown",
+    "status": "reading",
+    "rule": "合成示例：用户明确指定这篇论文在读。"
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "OVO-S-Bench A Hierarchical Benchmark for Streaming Spatial Intelligence in Multimodal LLMs": {
+    "aliases": ["OVO-S-Bench"],
+    "tags": ["流式视频理解", "空间推理", "评测基准"]
+  },
+  "【Microsoft】Mage-VL An Efficient Codec-Native Streaming Multimodal Foundation Model": {
+    "aliases": ["Mage-VL"],
+    "tags": ["流式视频理解", "视频压缩"]
+  }
+}

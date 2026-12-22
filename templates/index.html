@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>论文库 · Paper Library</title>
+<style>
+__STYLE__
+</style>
+</head>
+<body>
+<header><div class="top">
+<div class="brand"><svg width="38" height="40" viewBox="0 0 38 40" aria-hidden="true">
+<path d="M3 5h6v30H3zm11 4h6v26h-6z" fill="#d4eae0"/>
+<path d="M23 6l6-1 6 29-6 1z" fill="#f4b579"/><path d="M3 11h6M14 29h6" stroke="#123c3b" stroke-width="2"/></svg>
+<div>论文库<small>PAPER LIBRARY</small></div></div>
+<label class="search"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8.5" cy="8.5" r="6.3"/><path d="m13 13 5 5"/></svg>
+<input type="search" id="q" aria-label="搜索论文" placeholder="搜索标题、作者、标签、简介、DOI 或 arXiv"><kbd>/</kbd></label>
+<div class="stamp" id="stamp"></div>
+</div></header>
+<main>
+<aside><div class="bar">筛选<button id="reset">全部清除</button></div><div class="filters" id="filters"></div></aside>
+<section><div class="bar"><h1>论文列表<span id="count" aria-live="polite"></span></h1>
+<div class="tools">
+<button id="connect" class="primary" aria-expanded="false" aria-controls="permission">启用标注</button>
+<select id="sort" aria-label="排序"><option value="catalog">目录顺序</option><option value="year">发表年份 ↓</option><option value="title">标题 A–Z</option></select>
+</div></div>
+<div id="permission" class="panel" hidden>
+  <strong>编辑阅读状态和论文链接</strong>
+  <p>当前库 <b id="folder"></b></p>
+  <p>首次使用请选择上方目录并允许编辑。修改会写入 library.json 和 index.html，请暂停其他写入操作。</p>
+  <button id="reuse" class="primary" hidden>继续使用当前库</button>
+  <button id="choose" class="primary">选择论文库文件夹</button>
+  <button id="cancel">取消</button>
+</div>
+<div id="batch" class="panel" hidden>
+  <label><input type="checkbox" id="all"> 全选当前结果</label>
+  <span id="selected">已选 0 篇</span>
+  <select id="bulkStatus" aria-label="批量阅读状态"><option value="">选择状态</option></select>
+  <button id="applyStatus" class="primary" disabled>批量标注</button>
+</div>
+<p id="feedback" role="status"></p>
+<div id="chips"></div><div id="results"></div>
+<div id="empty" hidden>没有匹配的论文。<button id="again">清空搜索与筛选</button></div></section>
+</main>
+<dialog id="welcome" aria-labelledby="welcomeTitle">
+  <small>PAPER LIBRARY　/　首次设置</small>
+  <h2 id="welcomeTitle">连接本地论文库</h2>
+  <p>要标注阅读状态、编辑论文和项目网址，请选择下方文件夹，并在浏览器中允许编辑。</p>
+  <div id="locationBox"><strong id="welcomePath"></strong></div>
+  <p>浏览器会申请整个文件夹的读写权限。本页仅更新 library.json 和 index.html，保留 PDF 和笔记原件。</p>
+  <label><input id="autoEdit" type="checkbox" checked> 下次打开时自动恢复编辑（权限仍有效时）</label>
+  <p id="welcomeError" role="status"></p>
+  <div class="actions">
+    <button id="startEditing" class="primary">选择文件夹并授权</button>
+    <button id="browseOnly">先只读浏览</button>
+  </div>
+</dialog>
+<dialog id="reader" aria-labelledby="paperTitle">
+<div class="bar"><span id="identifier"></span><button id="close" aria-label="关闭">×</button></div>
+<p id="detailFeedback" role="status"></p>
+<div id="detail"></div>
+</dialog>
+<script type="application/json" id="catalog">__CATALOG_DATA__</script>
+<script>
+__EDITOR__
+__SCRIPT__
+</script>
+</body>
+</html>

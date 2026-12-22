@@ -1,0 +1,148 @@
+{
+  "revision": 6,
+  "schema_version": 1,
+  "papers": [
+    {
+      "id": "p_fd729ad8cc00",
+      "tags": [
+        "KV 缓存",
+        "推理延迟"
+      ],
+      "title": "长上下文推理中的缓存预算",
+      "collection": "01",
+      "summary_zh": "固定显存预算，分别改变上下文长度和并发数，观察首字延迟与解码吞吐的变化。",
+      "reading_status": "reading",
+      "files": [
+        {
+          "language": "zh",
+          "role": "original",
+          "sha256": "872100c2cea986f691e2e75d7e889771afef4e6fe14846d05312b672766b30bf",
+          "path": "01_推理系统/长上下文推理中的缓存预算_zh.pdf"
+        }
+      ]
+    },
+    {
+      "id": "p_0f6c4005d835",
+      "tags": [
+        "视频理解",
+        "采样策略"
+      ],
+      "title": "流式视频的关键帧选择",
+      "collection": "02",
+      "summary_zh": "把均匀采样与场景变化触发采样放在同一帧数预算下，比较短事件的覆盖情况。",
+      "reading_status": "read",
+      "files": [
+        {
+          "language": "zh",
+          "role": "original",
+          "sha256": "541e55b31428c980dfe669b874a7d2172a2730501c193dc6675270c33e96e904",
+          "path": "02_视频理解/流式视频的关键帧选择_zh.pdf"
+        }
+      ]
+    },
+    {
+      "id": "p_512dc72bce54",
+      "tags": [
+        "空间推理",
+        "多视角"
+      ],
+      "title": "从局部视图到全局地图",
+      "collection": "03",
+      "summary_zh": "比较不同视角下的地标匹配，区分坐标转换误差和物体识别误差。",
+      "reading_status": "skimmed",
+      "files": [
+        {
+          "language": "zh",
+          "role": "original",
+          "sha256": "faa13789ed7e40cd553c56914978acb6e030ce95cf694ea5b0c910eed0afc8ef",
+          "path": "03_空间推理/从局部视图到全局地图_zh.pdf"
+        }
+      ]
+    },
+    {
+      "id": "p_f68e11fe2aaf",
+      "tags": [
+        "模型量化",
+        "推理延迟"
+      ],
+      "title": "低比特模型的端侧带宽测量",
+      "collection": "01",
+      "summary_zh": "在同一设备上控制输入和输出长度，拆分权重读取、反量化与算子执行时间。",
+      "reading_status": "unread",
+      "files": [
+        {
+          "language": "zh",
+          "role": "original",
+          "sha256": "bad4ae9715ef3ecf128031f56ff6594b9383993facef986c20dc1fce7142612e",
+          "path": "01_推理系统/低比特模型的端侧带宽测量_zh.pdf"
+        }
+      ]
+    },
+    {
+      "id": "p_7a51c5303fe8",
+      "tags": [
+        "视频理解",
+        "资源调度"
+      ],
+      "title": "多路视频中的自适应采样",
+      "collection": "02",
+      "summary_zh": "在总采样率不变的情况下，按各路画面变化分配预算，同时记录排队延迟。",
+      "reading_status": "unknown",
+      "files": [
+        {
+          "language": "zh",
+          "role": "original",
+          "sha256": "13997675dc6fb0543ec5e2aa5019d76cd9429f47232640a149ac18bcafe9502a",
+          "path": "02_视频理解/多路视频中的自适应采样_zh.pdf"
+        }
+      ]
+    },
+    {
+      "id": "p_7d90d4080183",
+      "tags": [
+        "空间推理",
+        "误差分析"
+      ],
+      "title": "地图导航中的坐标误差分解",
+      "collection": "03",
+      "summary_zh": "分别测量目标定位误差与路径规划误差，分析坐标偏差对导航终点的影响。",
+      "reading_status": "unread",
+      "files": [
+        {
+          "language": "zh",
+          "role": "original",
+          "sha256": "8f26f03ac8d4860fa51861159bdbf7f78c32b13d79bda432dfbeddb35f0c0a9e",
+          "path": "03_空间推理/地图导航中的坐标误差分解_zh.pdf"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "path": "notes/缓存预算.md",
+      "kind": "experiment",
+      "paper_ids": [
+        "p_fd729ad8cc00"
+      ]
+    },
+    {
+      "path": "notes/关键帧选择.md",
+      "kind": "reading",
+      "paper_ids": [
+        "p_0f6c4005d835"
+      ]
+    },
+    {
+      "path": "notes/多视角对齐.md",
+      "kind": "survey",
+      "paper_ids": [
+        "p_512dc72bce54"
+      ]
+    }
+  ],
+  "collections": {
+    "01": "01_推理系统",
+    "02": "02_视频理解",
+    "03": "03_空间推理"
+  }
+}

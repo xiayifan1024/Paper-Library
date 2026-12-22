@@ -1,0 +1,16 @@
+[
+  {
+    "source": "00_待读论文/example.pdf",
+    "paper": {
+      "title": "Example Paper",
+      "collection": "10",
+      "tags": ["空间推理"],
+      "summary_zh": "示例论文，用于说明提议格式。"
+    },
+    "file": {
+      "language": "en",
+      "role": "original"
+    },
+    "evidence": "示例依据。实际使用时写明标题和分类依据，例如论文首页标题与摘要。"
+  }
+]

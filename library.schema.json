@@ -1,0 +1,120 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Paper Library 论文目录 v1",
+  "description": "论文与笔记路径均相对于库根目录。存储方式和设备配置由库外管理。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "revision", "collections", "papers", "notes"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "revision": {"type": "integer", "minimum": 0},
+    "collections": {
+      "type": "object",
+      "description": "稳定分类编号映射到库根目录下的文件夹名。",
+      "minProperties": 1,
+      "propertyNames": {"pattern": "^(0[1-9]|[1-9][0-9])$"},
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^(?!\\.{1,2}$)(?=.*\\S)[^/\\\\:]+$"
+      }
+    },
+    "papers": {"type": "array", "items": {"$ref": "#/definitions/paper"}},
+    "notes": {"type": "array", "items": {"$ref": "#/definitions/note"}}
+  },
+  "definitions": {
+    "text": {"type": "string", "pattern": "\\S"},
+    "paper_id": {"type": "string", "pattern": "^p_[0-9a-f]{12}$"},
+    "labels": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"$ref": "#/definitions/text"}
+    },
+    "relative_path": {
+      "type": "string",
+      "pattern": "^(?!/)(?!.*(?:^|/)\\.{1,2}(?:/|$))(?!.*//)[^:\\\\]+$"
+    },
+    "publication": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "venue", "year", "evidence"],
+      "properties": {
+        "kind": {"enum": ["conference", "workshop", "journal", "preprint", "report"]},
+        "venue": {"$ref": "#/definitions/text"},
+        "year": {"type": "integer", "minimum": 1000, "maximum": 9999},
+        "evidence": {
+          "description": "可复查的出版信息依据，例如论文集网址或原文页码与出版标记。",
+          "$ref": "#/definitions/text"
+        }
+      }
+    },
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "language", "role"],
+      "properties": {
+        "path": {
+          "type": "string",
+          "allOf": [
+            {"$ref": "#/definitions/relative_path"},
+            {"pattern": "\\.[pP][dD][fF]$"}
+          ]
+        },
+        "language": {"enum": ["en", "zh", "bilingual", "other", "unknown"]},
+        "role": {"enum": ["original", "translation", "annotated", "unknown"]},
+        "version": {"$ref": "#/definitions/text"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "paper": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "collection", "tags", "reading_status", "files"],
+      "properties": {
+        "id": {"$ref": "#/definitions/paper_id"},
+        "title": {"$ref": "#/definitions/text"},
+        "aliases": {"$ref": "#/definitions/labels"},
+        "authors": {"type": "array", "items": {"$ref": "#/definitions/text"}},
+        "doi": {"type": "string", "pattern": "^10\\.[0-9]+/\\S+$"},
+        "arxiv": {"$ref": "#/definitions/text"},
+        "publication": {"$ref": "#/definitions/publication"},
+        "collection": {"type": "string", "pattern": "^(0[1-9]|[1-9][0-9])$"},
+        "tags": {"$ref": "#/definitions/labels"},
+        "summary_zh": {"$ref": "#/definitions/text"},
+        "reading_status": {"enum": ["unknown", "unread", "reading", "skimmed", "read"]},
+        "links": {
+          "type": "object",
+          "propertyNames": {"$ref": "#/definitions/text"},
+          "additionalProperties": {"type": "string", "pattern": "^https?://[^\\s/]+(?:/\\S*)?$"}
+        },
+        "files": {
+          "description": "第一个元素为默认打开的 PDF。",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"$ref": "#/definitions/file"}
+        }
+      }
+    },
+    "note": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "kind", "paper_ids"],
+      "properties": {
+        "path": {
+          "type": "string",
+          "allOf": [
+            {"$ref": "#/definitions/relative_path"},
+            {"pattern": "\\.[mM][dD]$"}
+          ]
+        },
+        "kind": {"enum": ["reading", "experiment", "survey", "other"]},
+        "paper_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"$ref": "#/definitions/paper_id"}
+        }
+      }
+    }
+  }
+}
